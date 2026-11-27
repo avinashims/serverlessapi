@@ -59,7 +59,21 @@ serverless.yml        # AWS Lambda + HTTP API config
 
    API base: `http://localhost:3000`
 
-## Deploy to AWS Lambda
+## Deploy via Git (GitHub → AWS)
+
+Push to **`main`** on GitHub to deploy automatically (see **Actions** tab).
+
+1. Add [GitHub Actions secrets](https://github.com/avinashims/serverlessapi/settings/secrets/actions): `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`.
+2. Ensure IAM user can deploy Lambda/API Gateway/CloudFormation (see [docs/AWS-DEPLOY-VIA-GIT.md](docs/AWS-DEPLOY-VIA-GIT.md)).
+3. Push:
+
+   ```bash
+   git push origin main
+   ```
+
+Full checklist: **[docs/AWS-DEPLOY-VIA-GIT.md](docs/AWS-DEPLOY-VIA-GIT.md)**
+
+## Deploy to AWS Lambda (manual from your PC)
 
 1. Export DB variables (or use `.env` with a loader before deploy):
 
