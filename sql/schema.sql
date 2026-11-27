@@ -42,6 +42,6 @@ CREATE TABLE IF NOT EXISTS bookings (
   CONSTRAINT chk_dates CHECK (check_out > check_in)
 );
 
-CREATE INDEX idx_bookings_dates ON bookings (room_id, check_in, check_out);
-CREATE INDEX idx_bookings_guest ON bookings (guest_id);
-CREATE INDEX idx_bookings_status ON bookings (status);
+CREATE INDEX IF NOT EXISTS idx_bookings_dates ON bookings (room_id, check_in, check_out);
+CREATE INDEX IF NOT EXISTS idx_bookings_guest ON bookings (guest_id);
+CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings (status);

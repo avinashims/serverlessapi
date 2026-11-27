@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      db_setup:
+        description: After deploy, run RDS migrate+seed via dbMigrate Lambda
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -50,7 +55,21 @@ jobs:
           DB_USER: ${{ secrets.DB_USER }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_NAME: ${{ secrets.DB_NAME }}
+          DB_MIGRATION_SECRET: ${{ secrets.DB_MIGRATION_SECRET }}
           NODE_ENV: production
+
+      - name: RDS migrate and seed (dbMigrate Lambda)
+        if: github.event_name == 'workflow_dispatch' && inputs.db_setup == true
+        run: |
+          npx serverless invoke -f dbMigrate --stage prod --region "${{ secrets.AWS_REGION }}" \
+            --data "{\"action\":\"setup\",\"secret\":\"${{ secrets.DB_MIGRATION_SECRET }}\"}"
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_MIGRATION_SECRET: ${{ secrets.DB_MIGRATION_SECRET }}
 
       - name: Show API endpoint
         if: success()

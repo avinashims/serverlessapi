@@ -8,7 +8,11 @@
     "deploy": "serverless deploy",
     "deploy:prod": "serverless deploy --stage prod",
     "offline": "serverless offline",
-    "db:init": "node scripts/init-db.js"
+    "db:init": "node scripts/init-db.js",
+    "db:init:rds": "node scripts/init-db.js --rds",
+    "db:verify": "node scripts/verify-db.js",
+    "db:seed": "node scripts/seed-db.js",
+    "db:setup:rds": "node scripts/init-db.js --rds && node scripts/seed-db.js"
   },
   "engines": {
     "node": ">=18"

@@ -94,6 +94,10 @@ Full checklist: **[docs/AWS-DEPLOY-VIA-GIT.md](docs/AWS-DEPLOY-VIA-GIT.md)**
 
    Serverless prints an **HTTP API** URL; all routes are proxied to the single Lambda function.
 
+## API collection (Postman)
+
+Import **[docs/postman/Hotel-Management-API.postman_collection.json](docs/postman/Hotel-Management-API.postman_collection.json)** into Postman and set variable `baseUrl`. Full list: **[docs/API-REFERENCE.md](docs/API-REFERENCE.md)**.
+
 ## API overview
 
 | Method | Path | Description |
